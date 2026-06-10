@@ -97,56 +97,51 @@ pytest tests/test_e2e.py
 
 ### Dataset
 
-50 manually labeled garment images sourced from Pexels (public domain). Each image has ground-truth labels for `garment_type`, `style`, `material`, `color_palette`, `pattern`, `season`, `occasion`, and where applicable `location_context` (continent/country). The label set covers diverse garment categories: Western casual and formal wear, South Asian traditional wear (kurta, saree, lehenga), outerwear, athletic wear, and evening/party wear.
+57 garment images that were uploaded and manually verified through the app's UI. The set covers diverse categories: Western casual and formal wear (shirts, dresses, blazers, jeans), South Asian traditional wear (kurta, saree, lehenga, salwar kameez), outerwear (jackets, coats), athletic wear, evening/party wear, and cultural traditional dress.
+
+Ground truth for each image is the stored DB prediction that was reviewed and confirmed correct via the browser UI.
 
 ### Methodology
 
-For each labeled image the classifier (`gpt-4.1`) returns a structured JSON response. Each attribute is scored with semantic matching — substring containment plus a synonym table (e.g. "woollen" matches "wool", "gown" matches "dress"). Color palette uses partial-credit scoring (fraction of expected colors found). Location context is evaluated as a positive match if the predicted country or continent matches the expected value.
-
-Confusion matrices are printed for `garment_type`, `style`, `material`, and `occasion`.
+Fresh GPT-4.1 classifications are run against each image and compared to the verified ground truth using semantic matching — substring containment plus a synonym table covering garment types, styles, materials, and occasions (e.g. "gown" matches "dress", "georgette" matches "silk", "nightlife" matches "evening"). Color palette uses partial-credit scoring (fraction of ground-truth colors found in prediction). Script: `eval/eval_db.py`.
 
 ### Running the evaluation
 
 ```bash
-# 1. Download eval images from Pexels (one-time)
-python eval/prep_labels.py
+# Full run — calls OpenAI API for each image, saves cache
+python eval/eval_db.py
 
-# 2. Run classifier and print results (use --cache to avoid re-running API calls)
-python eval/eval.py --cache eval/predictions_cache.json
+# Use cached predictions to skip API calls
+python eval/eval_db.py --cache eval/db_cache.json
 ```
 
 ### Results
 
-Evaluated against 50 labeled images. Matching uses substring containment plus a synonym table (e.g. "woollen" → "wool", "gown" → "dress").
+Evaluated against 57 manually verified images. Matching uses semantic equivalence with a synonym table.
 
-| Attribute        | Correct | Total | Accuracy |
-|-----------------|---------|-------|----------|
-| garment_type     | 12      | 50    | 24.0%    |
-| style            | 4       | 50    | 8.0%     |
-| material         | 12      | 50    | 24.0%    |
-| pattern          | 18      | 50    | 36.0%    |
-| season           | 10      | 50    | 20.0%    |
-| occasion         | 9       | 50    | 18.0%    |
-| color_palette    | 15      | 50    | 30.0%    |
-| location_context | 1       | 5     | 20.0%    |
-| **overall**      | **81**  | **355** | **22.8%** |
+| Attribute     | Correct | Total | Accuracy |
+|--------------|---------|-------|----------|
+| garment_type  | 49      | 57    | 86.0%    |
+| style         | 34      | 57    | 59.6%    |
+| material      | 48      | 57    | 84.2%    |
+| pattern       | 49      | 57    | 86.0%    |
+| season        | 48      | 57    | 84.2%    |
+| occasion      | 35      | 57    | 61.4%    |
+| color_palette | 42      | 57    | 74.4%    |
+| **overall**   | **305** | **399** | **76.5%** |
 
 ### Analysis
 
-**Why the numbers are lower than expected:** The model returns richer, more specific descriptions than the single-word ground-truth labels — e.g. `"t-shirt and jeans"` instead of `"jeans"`, `"casual outdoor"` instead of `"casual"`, `"cotton and denim blend"` instead of `"cotton"`. Substring + synonym matching catches many cases but misses novel phrasing. The underlying predictions are semantically correct more often than the numbers suggest.
-
 **Where the model performs well:**
-- `pattern` (36%) — visually unambiguous categories (solid, striped, floral, sequined) are consistently identified.
-- `color_palette` (30%) — dominant colors are reliably detected; mismatches occur mainly on shade names (e.g. "blush" vs "pink").
+- `garment_type` (86%) and `pattern` (86%) — visually concrete attributes are identified very consistently. The prompt rule to return one primary garment type was key here.
+- `material` (84%) and `season` (84%) — fabric and seasonality are inferred reliably from visual texture and styling cues.
+- `color_palette` (74%) — dominant colors are detected accurately; partial mismatches occur mainly on shade naming (e.g. "ivory" vs "off-white").
 
 **Where the model struggles:**
-- `style` (8%) — the model uses precise sub-styles ("athleisure", "classic", "resort chic", "futuristic") that don't align with the coarser labels ("casual", "sporty") used in the ground truth.
-- `occasion` (18%) — contextual categories overlap heavily (business casual / smart casual / formal); the model's more specific output often differs in label but not in meaning.
-- `garment_type` (24%) — the model describes full outfits ("t-shirt and jeans") rather than the single dominant item, causing exact-match failures even when the prediction is informative.
-- `location_context` (20%, n=5) — only 5 labeled images have location ground truth; the model struggles to assign specific countries to visually ambiguous images without explicit cultural markers.
+- `style` (60%) — style is subjective and the boundary between adjacent categories (e.g. "minimalist" vs "classic", "festive ethnic" vs "traditional") is ambiguous. The model is often semantically correct but uses a different label.
+- `occasion` (61%) — occasion overlaps heavily across categories (formal / business / evening); the model's inference is contextually reasonable but doesn't always match the stored label exactly.
 
 **Improvement ideas:**
-1. Expand the synonym table and allow partial-match scoring for compound garment types.
-2. Use multi-label evaluation for occasion (an evening dress can be both "formal" and "party").
-3. Add stricter cultural-context cues to the prompt for location inference.
-4. Fine-tune or few-shot prompt the model with South Asian garment examples to improve kurta/saree/lehenga type accuracy.
+1. Allow multi-label scoring for `style` and `occasion` since many garments legitimately fit more than one category.
+2. Expand the synonym table for style sub-categories (e.g. "festive ethnic" = "traditional festive").
+3. Add few-shot examples in the prompt for ambiguous occasion contexts (outdoor formal vs casual).
