@@ -5,9 +5,11 @@ interface Props {
   images: ImageRecord[]
   loading: boolean
   onImageClick: (img: ImageRecord) => void
+  onDeleteImage: (id: string) => void
+  onRetryImage: (img: ImageRecord) => void
 }
 
-export default function ImageGrid({ images, loading, onImageClick }: Props) {
+export default function ImageGrid({ images, loading, onImageClick, onDeleteImage, onRetryImage }: Props) {
   if (loading && images.length === 0) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -29,7 +31,7 @@ export default function ImageGrid({ images, loading, onImageClick }: Props) {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
       {images.map(img => (
-        <ImageCard key={img.id} image={img} onClick={() => onImageClick(img)} />
+        <ImageCard key={img.id} image={img} onClick={() => onImageClick(img)} onDelete={onDeleteImage} onRetry={onRetryImage} />
       ))}
     </div>
   )
