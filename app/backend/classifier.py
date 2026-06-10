@@ -126,7 +126,13 @@ def classify_and_store(image_id: str, image_path: str) -> None:
 
         color_palette = result.get("color_palette", [])
         if isinstance(color_palette, list):
-            color_palette = [c.strip().lower() for c in color_palette if isinstance(c, str) and c.strip()]
+            seen = []
+            for c in color_palette:
+                if isinstance(c, str) and c.strip():
+                    v = c.strip().lower()
+                    if v not in seen:
+                        seen.append(v)
+            color_palette = seen
 
         attrs = GarmentAttribute(
             image_id=image_id,
