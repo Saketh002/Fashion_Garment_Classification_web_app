@@ -1,10 +1,10 @@
 import base64
 import json
-import os
 import mimetypes
+import os
 from typing import Any
 
-import anthropic
+from openai import OpenAI
 from sqlalchemy.orm import Session
 
 from database import SessionLocal
@@ -13,10 +13,10 @@ from models import GarmentAttribute, Image
 _client = None
 
 
-def _get_client() -> anthropic.Anthropic:
+def _get_client() -> OpenAI:
     global _client
     if _client is None:
-        _client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from env
+        _client = OpenAI()  # reads OPENAI_API_KEY from env
     return _client
 
 
@@ -41,16 +41,16 @@ Return ONLY valid JSON. No markdown fences, no explanation, no extra keys.\
 
 
 def parse_classification(raw: str) -> dict[str, Any]:
-    """Parse Claude's JSON response into a validated attribute dict."""
+    """Parse model JSON response, stripping markdown fences if present."""
     text = raw.strip()
     if text.startswith("```"):
         lines = text.splitlines()
-        text = "\n".join(lines[1:-1] if lines[-1] == "```" else lines[1:])
+        text = "\n".join(lines[1:-1] if lines[-1].strip() == "```" else lines[1:])
     return json.loads(text)
 
 
 def classify_garment(image_path: str) -> dict[str, Any]:
-    """Call Claude claude-opus-4-8 with image bytes and return structured attributes."""
+    """Call gpt-4o with image bytes and return structured garment attributes."""
     mime, _ = mimetypes.guess_type(image_path)
     if mime not in ("image/jpeg", "image/png", "image/webp", "image/gif"):
         mime = "image/jpeg"
@@ -59,20 +59,18 @@ def classify_garment(image_path: str) -> dict[str, Any]:
         image_data = base64.standard_b64encode(f.read()).decode("utf-8")
 
     client = _get_client()
-    response = client.messages.create(
-        model="claude-opus-4-8",
+    response = client.chat.completions.create(
+        model="gpt-4o",
         max_tokens=1024,
-        thinking={"type": "adaptive"},
         messages=[
             {
                 "role": "user",
                 "content": [
                     {
-                        "type": "image",
-                        "source": {
-                            "type": "base64",
-                            "media_type": mime,
-                            "data": image_data,
+                        "type": "image_url",
+                        "image_url": {
+                            "url": f"data:{mime};base64,{image_data}",
+                            "detail": "high",
                         },
                     },
                     {"type": "text", "text": _PROMPT},
@@ -81,8 +79,7 @@ def classify_garment(image_path: str) -> dict[str, Any]:
         ],
     )
 
-    text_block = next(b for b in response.content if b.type == "text")
-    return parse_classification(text_block.text)
+    return parse_classification(response.choices[0].message.content)
 
 
 def classify_and_store(image_id: str, image_path: str) -> None:
