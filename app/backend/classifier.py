@@ -21,15 +21,23 @@ def _get_client() -> OpenAI:
 
 
 _PROMPT = """\
-Analyze this garment image and return a single JSON object with exactly these fields:
-- description: rich natural-language description of the full look (2-4 sentences)
-- garment_type: primary garment category (e.g. "dress", "blazer", "jeans", "coat")
-- style: aesthetic style (e.g. "minimalist", "streetwear", "bohemian", "formal")
-- material: primary fabric/material (e.g. "silk", "denim", "wool", "cotton")
-- color_palette: JSON array of up to 5 colors present (e.g. ["ivory", "camel", "black"])
-- pattern: surface pattern (e.g. "solid", "stripes", "floral", "plaid", "none")
+You are a fashion analyst. Analyze this garment image and return a single JSON object.
+
+Rules you must follow:
+1. Multiple people: focus exclusively on the most prominently visible or centrally placed person. Ignore others.
+2. Held objects: ignore anything the subject is holding (drinks, phones, bags, food). Classify only what is worn on the body.
+3. Garment type: when a top AND bottom are both clearly visible, name the more stylistically distinctive one, or combine them (e.g. "t-shirt and jeans", "blouse and trousers").
+4. Occasion: infer from the setting, styling, and context. Use specific terms — do NOT default to "casual" for celebratory or nightlife scenes.
+
+Return exactly these fields:
+- description: rich natural-language description of the garment(s) on the primary subject (2-4 sentences). Describe what they wear, not what they are doing.
+- garment_type: primary garment or outfit (e.g. "t-shirt", "dress", "blazer", "kurta", "t-shirt and jeans", "co-ord set")
+- style: aesthetic style (e.g. "minimalist", "streetwear", "bohemian", "formal", "traditional", "festive", "party glam")
+- material: primary fabric/material (e.g. "silk", "denim", "wool", "linen", "cotton", "polyester", "sequin")
+- color_palette: JSON array of up to 5 dominant colors of the primary garments only — exclude background, skin, and hair
+- pattern: surface pattern (e.g. "solid", "stripes", "floral", "plaid", "sequined", "embroidered", "none")
 - season: most suitable season (e.g. "spring", "summer", "autumn", "winter", "all-season")
-- occasion: best occasion (e.g. "casual", "business", "evening", "athletic", "formal")
+- occasion: be specific and accurate — choose from or model after: "casual", "business", "party", "festive", "nightlife", "evening", "formal", "wedding", "athletic", "beach", "outdoor". Never default to casual for a clearly celebratory or nightlife setting.
 - consumer_profile: target consumer description (e.g. "young professional woman 25-35")
 - trend_notes: brief trend or cultural context (1-2 sentences)
 - location_continent: continent this style is most associated with (or null)
@@ -60,8 +68,10 @@ def classify_garment(image_path: str) -> dict[str, Any]:
 
     client = _get_client()
     response = client.chat.completions.create(
-        model="gpt-4o",
-        max_tokens=1024,
+        model="gpt-4.1",
+        max_tokens=1500,
+        temperature=0,                                    # deterministic output
+        response_format={"type": "json_object"},          # guaranteed valid JSON
         messages=[
             {
                 "role": "user",
@@ -90,27 +100,56 @@ def classify_and_store(image_id: str, image_path: str) -> None:
         if not img:
             return
 
-        result = classify_garment(image_path)
+        # Retry once on transient API failures (rate limits, timeouts, etc.)
+        last_exc: Exception | None = None
+        result: dict[str, Any] | None = None
+        for attempt in range(2):
+            try:
+                result = classify_garment(image_path)
+                last_exc = None
+                break
+            except Exception as exc:
+                last_exc = exc
+                if attempt == 0:
+                    import time
+                    time.sleep(4)
+        if last_exc is not None:
+            raise last_exc
 
         img.ai_description = result.get("description", "")
         img.classification_status = "complete"
 
+        def norm(val: Any) -> str | None:
+            """Lowercase + strip so filter values group consistently."""
+            return val.strip().lower() if isinstance(val, str) and val.strip() else None
+
         color_palette = result.get("color_palette", [])
+        if isinstance(color_palette, list):
+            color_palette = [c.strip().lower() for c in color_palette if isinstance(c, str) and c.strip()]
+
         attrs = GarmentAttribute(
             image_id=image_id,
-            garment_type=result.get("garment_type"),
-            style=result.get("style"),
-            material=result.get("material"),
-            color_palette=json.dumps(color_palette) if isinstance(color_palette, list) else color_palette,
-            pattern=result.get("pattern"),
-            season=result.get("season"),
-            occasion=result.get("occasion"),
-            consumer_profile=result.get("consumer_profile"),
-            trend_notes=result.get("trend_notes"),
-            location_continent=result.get("location_continent"),
-            location_country=result.get("location_country"),
-            location_city=result.get("location_city"),
+            garment_type=norm(result.get("garment_type")),
+            style=norm(result.get("style")),
+            material=norm(result.get("material")),
+            color_palette=json.dumps(color_palette),
+            pattern=norm(result.get("pattern")),
+            season=norm(result.get("season")),
+            occasion=norm(result.get("occasion")),
+            consumer_profile=result.get("consumer_profile"),   # free text, keep as-is
+            trend_notes=result.get("trend_notes"),             # free text, keep as-is
+            location_continent=norm(result.get("location_continent")),
+            location_country=norm(result.get("location_country")),
+            location_city=norm(result.get("location_city")),
         )
+        # Generate semantic embedding (best-effort — don't fail classification if this errors)
+        try:
+            from search import embed_text, build_corpus_text
+            corpus = build_corpus_text(result, result.get("description", ""))
+            attrs.embedding = json.dumps(embed_text(corpus))
+        except Exception:
+            pass
+
         db.add(attrs)
         db.commit()
 
