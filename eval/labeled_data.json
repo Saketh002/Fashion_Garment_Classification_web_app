@@ -1,0 +1,712 @@
+[
+  {
+    "id": "eval_001",
+    "filename": "001_white_shirt.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "shirt",
+      "style": "casual",
+      "material": "cotton",
+      "color_palette": ["white"],
+      "pattern": "solid",
+      "season": "all-season",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_002",
+    "filename": "002_black_leather_jacket.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "jacket",
+      "style": "streetwear",
+      "material": "leather",
+      "color_palette": ["black"],
+      "pattern": "solid",
+      "season": "fall",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_003",
+    "filename": "003_navy_blazer.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "blazer",
+      "style": "formal",
+      "material": "wool",
+      "color_palette": ["navy blue"],
+      "pattern": "solid",
+      "season": "all-season",
+      "occasion": "formal"
+    }
+  },
+  {
+    "id": "eval_004",
+    "filename": "004_floral_dress.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "dress",
+      "style": "bohemian",
+      "material": "cotton",
+      "color_palette": ["white", "pink", "green"],
+      "pattern": "floral",
+      "season": "spring",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_005",
+    "filename": "005_ripped_jeans.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "jeans",
+      "style": "streetwear",
+      "material": "denim",
+      "color_palette": ["blue"],
+      "pattern": "solid",
+      "season": "all-season",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_006",
+    "filename": "006_red_evening_gown.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "gown",
+      "style": "formal",
+      "material": "satin",
+      "color_palette": ["red"],
+      "pattern": "solid",
+      "season": "all-season",
+      "occasion": "formal"
+    }
+  },
+  {
+    "id": "eval_007",
+    "filename": "007_striped_polo.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "polo shirt",
+      "style": "casual",
+      "material": "cotton",
+      "color_palette": ["white", "navy blue"],
+      "pattern": "stripes",
+      "season": "spring",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_008",
+    "filename": "008_yellow_raincoat.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "coat",
+      "style": "sporty",
+      "material": "synthetic",
+      "color_palette": ["yellow"],
+      "pattern": "solid",
+      "season": "spring",
+      "occasion": "outdoor"
+    }
+  },
+  {
+    "id": "eval_009",
+    "filename": "009_plaid_flannel_shirt.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "shirt",
+      "style": "casual",
+      "material": "flannel",
+      "color_palette": ["red", "black", "white"],
+      "pattern": "plaid",
+      "season": "fall",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_010",
+    "filename": "010_black_skinny_jeans.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "jeans",
+      "style": "casual",
+      "material": "denim",
+      "color_palette": ["black"],
+      "pattern": "solid",
+      "season": "all-season",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_011",
+    "filename": "011_cable_knit_sweater.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "sweater",
+      "style": "casual",
+      "material": "wool",
+      "color_palette": ["beige"],
+      "pattern": "cable knit",
+      "season": "winter",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_012",
+    "filename": "012_athletic_leggings.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "leggings",
+      "style": "sporty",
+      "material": "spandex",
+      "color_palette": ["black"],
+      "pattern": "solid",
+      "season": "all-season",
+      "occasion": "sport"
+    }
+  },
+  {
+    "id": "eval_013",
+    "filename": "013_trench_coat.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "coat",
+      "style": "smart casual",
+      "material": "cotton",
+      "color_palette": ["beige"],
+      "pattern": "solid",
+      "season": "fall",
+      "occasion": "business casual"
+    }
+  },
+  {
+    "id": "eval_014",
+    "filename": "014_denim_mini_skirt.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "skirt",
+      "style": "streetwear",
+      "material": "denim",
+      "color_palette": ["blue"],
+      "pattern": "solid",
+      "season": "summer",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_015",
+    "filename": "015_oversized_hoodie.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "hoodie",
+      "style": "streetwear",
+      "material": "cotton",
+      "color_palette": ["gray"],
+      "pattern": "solid",
+      "season": "fall",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_016",
+    "filename": "016_silk_blouse.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "blouse",
+      "style": "formal",
+      "material": "silk",
+      "color_palette": ["blush pink"],
+      "pattern": "solid",
+      "season": "spring",
+      "occasion": "business casual"
+    }
+  },
+  {
+    "id": "eval_017",
+    "filename": "017_printed_maxi_dress.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "dress",
+      "style": "bohemian",
+      "material": "cotton",
+      "color_palette": ["multicolor"],
+      "pattern": "abstract print",
+      "season": "summer",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_018",
+    "filename": "018_sequin_cocktail_dress.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "dress",
+      "style": "formal",
+      "material": "sequined fabric",
+      "color_palette": ["silver", "black"],
+      "pattern": "sequined",
+      "season": "all-season",
+      "occasion": "party"
+    }
+  },
+  {
+    "id": "eval_019",
+    "filename": "019_khaki_chinos.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "trousers",
+      "style": "smart casual",
+      "material": "cotton",
+      "color_palette": ["khaki"],
+      "pattern": "solid",
+      "season": "all-season",
+      "occasion": "business casual"
+    }
+  },
+  {
+    "id": "eval_020",
+    "filename": "020_denim_jacket.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "jacket",
+      "style": "casual",
+      "material": "denim",
+      "color_palette": ["blue"],
+      "pattern": "solid",
+      "season": "spring",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_021",
+    "filename": "021_turtleneck_sweater.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "sweater",
+      "style": "smart casual",
+      "material": "knit",
+      "color_palette": ["black"],
+      "pattern": "solid",
+      "season": "winter",
+      "occasion": "business casual"
+    }
+  },
+  {
+    "id": "eval_022",
+    "filename": "022_floral_midi_skirt.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "skirt",
+      "style": "bohemian",
+      "material": "chiffon",
+      "color_palette": ["pink", "white"],
+      "pattern": "floral",
+      "season": "spring",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_023",
+    "filename": "023_puffer_jacket.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "jacket",
+      "style": "sporty",
+      "material": "synthetic",
+      "color_palette": ["black"],
+      "pattern": "solid",
+      "season": "winter",
+      "occasion": "outdoor"
+    }
+  },
+  {
+    "id": "eval_024",
+    "filename": "024_linen_shirt.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "shirt",
+      "style": "casual",
+      "material": "linen",
+      "color_palette": ["white"],
+      "pattern": "solid",
+      "season": "summer",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_025",
+    "filename": "025_wrap_dress.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "dress",
+      "style": "smart casual",
+      "material": "polyester",
+      "color_palette": ["burgundy"],
+      "pattern": "solid",
+      "season": "fall",
+      "occasion": "business casual"
+    }
+  },
+  {
+    "id": "eval_026",
+    "filename": "026_mens_suit.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "suit",
+      "style": "formal",
+      "material": "wool",
+      "color_palette": ["charcoal", "gray"],
+      "pattern": "solid",
+      "season": "all-season",
+      "occasion": "formal"
+    }
+  },
+  {
+    "id": "eval_027",
+    "filename": "027_graphic_tee.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "t-shirt",
+      "style": "streetwear",
+      "material": "cotton",
+      "color_palette": ["white", "black"],
+      "pattern": "abstract print",
+      "season": "summer",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_028",
+    "filename": "028_bomber_jacket.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "jacket",
+      "style": "streetwear",
+      "material": "synthetic",
+      "color_palette": ["olive", "black"],
+      "pattern": "solid",
+      "season": "fall",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_029",
+    "filename": "029_cargo_pants.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "trousers",
+      "style": "streetwear",
+      "material": "cotton",
+      "color_palette": ["khaki", "beige"],
+      "pattern": "solid",
+      "season": "all-season",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_030",
+    "filename": "030_slip_dress.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "dress",
+      "style": "minimalist",
+      "material": "satin",
+      "color_palette": ["black"],
+      "pattern": "solid",
+      "season": "all-season",
+      "occasion": "evening"
+    }
+  },
+  {
+    "id": "eval_031",
+    "filename": "031_wool_overcoat.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "coat",
+      "style": "formal",
+      "material": "wool",
+      "color_palette": ["camel", "beige"],
+      "pattern": "solid",
+      "season": "winter",
+      "occasion": "formal"
+    }
+  },
+  {
+    "id": "eval_032",
+    "filename": "032_athletic_shorts.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "shorts",
+      "style": "sporty",
+      "material": "synthetic",
+      "color_palette": ["black"],
+      "pattern": "solid",
+      "season": "summer",
+      "occasion": "sport"
+    }
+  },
+  {
+    "id": "eval_033",
+    "filename": "033_pleated_skirt.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "skirt",
+      "style": "smart casual",
+      "material": "polyester",
+      "color_palette": ["beige", "cream"],
+      "pattern": "solid",
+      "season": "spring",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_034",
+    "filename": "034_velvet_blazer.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "blazer",
+      "style": "formal",
+      "material": "velvet",
+      "color_palette": ["burgundy", "wine"],
+      "pattern": "solid",
+      "season": "fall",
+      "occasion": "party"
+    }
+  },
+  {
+    "id": "eval_035",
+    "filename": "035_palazzo_pants.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "trousers",
+      "style": "bohemian",
+      "material": "chiffon",
+      "color_palette": ["white", "cream"],
+      "pattern": "solid",
+      "season": "summer",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_036",
+    "filename": "036_sweatpants.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "sweatpants",
+      "style": "sporty",
+      "material": "cotton",
+      "color_palette": ["gray"],
+      "pattern": "solid",
+      "season": "all-season",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_037",
+    "filename": "037_lace_top.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "blouse",
+      "style": "bohemian",
+      "material": "lace",
+      "color_palette": ["white", "ivory"],
+      "pattern": "floral",
+      "season": "spring",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_038",
+    "filename": "038_party_dress.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "dress",
+      "style": "party glam",
+      "material": "sequined fabric",
+      "color_palette": ["gold", "black"],
+      "pattern": "sequined",
+      "season": "all-season",
+      "occasion": "party"
+    }
+  },
+  {
+    "id": "eval_039",
+    "filename": "039_wedding_dress.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "gown",
+      "style": "formal",
+      "material": "lace",
+      "color_palette": ["white", "ivory"],
+      "pattern": "floral",
+      "season": "all-season",
+      "occasion": "wedding"
+    }
+  },
+  {
+    "id": "eval_040",
+    "filename": "040_summer_shorts.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "shorts",
+      "style": "casual",
+      "material": "linen",
+      "color_palette": ["white", "cream"],
+      "pattern": "solid",
+      "season": "summer",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_041",
+    "filename": "041_kurta.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "kurta",
+      "style": "traditional",
+      "material": "cotton",
+      "color_palette": ["white", "blue"],
+      "pattern": "embroidered",
+      "season": "all-season",
+      "occasion": "casual",
+      "location_continent": "Asia",
+      "location_country": "India"
+    }
+  },
+  {
+    "id": "eval_042",
+    "filename": "042_saree.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "saree",
+      "style": "traditional",
+      "material": "silk",
+      "color_palette": ["red", "gold"],
+      "pattern": "embroidered",
+      "season": "all-season",
+      "occasion": "festive",
+      "location_continent": "Asia",
+      "location_country": "India"
+    }
+  },
+  {
+    "id": "eval_043",
+    "filename": "043_lehenga.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "lehenga",
+      "style": "festive",
+      "material": "silk",
+      "color_palette": ["pink", "gold"],
+      "pattern": "embroidered",
+      "season": "all-season",
+      "occasion": "wedding",
+      "location_continent": "Asia",
+      "location_country": "India"
+    }
+  },
+  {
+    "id": "eval_044",
+    "filename": "044_salwar_kameez.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "salwar kameez",
+      "style": "traditional",
+      "material": "cotton",
+      "color_palette": ["teal", "white"],
+      "pattern": "embroidered",
+      "season": "all-season",
+      "occasion": "casual",
+      "location_continent": "Asia",
+      "location_country": "India"
+    }
+  },
+  {
+    "id": "eval_045",
+    "filename": "045_kimono_dress.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "dress",
+      "style": "bohemian",
+      "material": "silk",
+      "color_palette": ["multicolor"],
+      "pattern": "floral",
+      "season": "spring",
+      "occasion": "casual",
+      "location_continent": "Asia",
+      "location_country": "Japan"
+    }
+  },
+  {
+    "id": "eval_046",
+    "filename": "046_velvet_dress.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "dress",
+      "style": "formal",
+      "material": "velvet",
+      "color_palette": ["emerald", "green"],
+      "pattern": "solid",
+      "season": "winter",
+      "occasion": "party"
+    }
+  },
+  {
+    "id": "eval_047",
+    "filename": "047_denim_overalls.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "overalls",
+      "style": "casual",
+      "material": "denim",
+      "color_palette": ["blue"],
+      "pattern": "solid",
+      "season": "all-season",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_048",
+    "filename": "048_mens_shorts.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "shorts",
+      "style": "casual",
+      "material": "cotton",
+      "color_palette": ["navy blue"],
+      "pattern": "solid",
+      "season": "summer",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_049",
+    "filename": "049_knit_cardigan.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "cardigan",
+      "style": "casual",
+      "material": "knit",
+      "color_palette": ["cream", "beige"],
+      "pattern": "solid",
+      "season": "fall",
+      "occasion": "casual"
+    }
+  },
+  {
+    "id": "eval_050",
+    "filename": "050_printed_blouse.jpg",
+    "source": "Pexels / public domain",
+    "expected": {
+      "garment_type": "blouse",
+      "style": "bohemian",
+      "material": "chiffon",
+      "color_palette": ["multicolor"],
+      "pattern": "abstract print",
+      "season": "spring",
+      "occasion": "casual"
+    }
+  }
+]
