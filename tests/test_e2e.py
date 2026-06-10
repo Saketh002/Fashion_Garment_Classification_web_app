@@ -99,10 +99,8 @@ def test_upload_and_classify_flow(test_image):
         page.click("text=Upload")
         page.wait_for_selector("text=Drop an image", timeout=5000)
 
-        # Upload via file chooser
-        with page.expect_file_chooser() as fc_info:
-            page.click("text=Drop an image")
-        fc_info.value.set_files(test_image)
+        # Upload via the transparent overlay input (not display:none so Playwright can interact)
+        page.locator('[data-testid="file-input"]').set_input_files(test_image)
 
         # Wait for classifying state
         page.wait_for_selector("text=Analyzing garment", timeout=10000)

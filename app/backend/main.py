@@ -4,12 +4,13 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from database import engine, Base
+from database import engine, Base, run_migrations
 from routers import images as images_router
 from routers import annotations as annotations_router
 from routers import filters as filters_router
 
 Base.metadata.create_all(bind=engine)
+run_migrations()   # add any new columns that don't exist in the live DB
 
 app = FastAPI(title="Fashion Garment Classification API", version="1.0.0")
 

@@ -27,7 +27,7 @@ class GarmentAttribute(Base):
     __tablename__ = "garment_attributes"
 
     id = Column(String, primary_key=True, default=_uuid)
-    image_id = Column(String, ForeignKey("images.id"), nullable=False, unique=True)
+    image_id = Column(String, ForeignKey("images.id", ondelete="CASCADE"), nullable=False, unique=True)
 
     garment_type = Column(String, nullable=True)
     style = Column(String, nullable=True)
@@ -43,6 +43,7 @@ class GarmentAttribute(Base):
     location_city = Column(String, nullable=True)
     year = Column(Integer, nullable=True)
     month = Column(Integer, nullable=True)
+    embedding = Column(Text, nullable=True)   # JSON float array from text-embedding-3-small
 
     image = relationship("Image", back_populates="attributes")
 
@@ -51,7 +52,7 @@ class Annotation(Base):
     __tablename__ = "annotations"
 
     id = Column(String, primary_key=True, default=_uuid)
-    image_id = Column(String, ForeignKey("images.id"), nullable=False)
+    image_id = Column(String, ForeignKey("images.id", ondelete="CASCADE"), nullable=False)
     text = Column(Text, nullable=False)
     tags = Column(String, nullable=True)            # JSON array stored as string
     is_ai_generated = Column(Boolean, default=False, nullable=False)
