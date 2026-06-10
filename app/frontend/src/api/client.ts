@@ -39,9 +39,11 @@ export interface FilterOptions {
   garment_type: string[]
   style: string[]
   material: string[]
+  color: string[]
   pattern: string[]
   season: string[]
   occasion: string[]
+  consumer_profile: string[]
   location_continent: string[]
   location_country: string[]
   location_city: string[]
@@ -56,6 +58,8 @@ export interface ActiveFilters {
   pattern?: string
   season?: string
   occasion?: string
+  consumer_profile?: string
+  trend_notes?: string
   continent?: string
   country?: string
   city?: string
@@ -117,4 +121,13 @@ export async function createAnnotation(
 
 export async function deleteAnnotation(id: string): Promise<void> {
   await fetch(`/api/annotations/${id}`, { method: 'DELETE' })
+}
+
+export async function deleteImage(id: string): Promise<void> {
+  const res = await fetch(`/api/images/${id}`, { method: 'DELETE' })
+  if (!res.ok) throw new Error(await res.text())
+}
+
+export async function retryClassification(id: string): Promise<ImageRecord> {
+  return req<ImageRecord>(`/api/images/${id}/retry`, { method: 'POST' })
 }
