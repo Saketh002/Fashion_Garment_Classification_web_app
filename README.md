@@ -73,6 +73,26 @@ playwright install
 pytest tests/test_e2e.py
 ```
 
+## Challenges & Improvements
+
+### 1. Multi-person images
+
+**Problem:** When an image contained multiple people, the model would try to classify garments from all visible subjects, producing a mixed or incoherent output.
+
+**Fix:** Added an explicit rule to the classification prompt — *"focus exclusively on the most prominently visible or centrally placed person, ignore all others."* This made garment predictions consistent and accurate for group photos.
+
+### 2. Excessive color predictions
+
+**Problem:** The model was returning too many colors per image, including background colors, skin tones, and hair — polluting the `color_palette` field with irrelevant values.
+
+**Fix:** Tightened the prompt to restrict output to *up to 5 dominant colors of the primary garments only, explicitly excluding background, skin, and hair.* Additionally, post-processing now deduplicates colors (e.g. `["black", "Black"]` → `["black"]`) after normalisation.
+
+### 3. Model upgrade: GPT-4o → GPT-4.1 with lower temperature
+
+**Problem:** The initial implementation used `gpt-4o` with a higher temperature setting, which introduced variability in structured fields — the model would sometimes use different phrasing for the same garment type across runs, reducing filter consistency and eval accuracy.
+
+**Fix:** Switched to `gpt-4.1` and set `temperature=0` for fully deterministic output. This improved classification consistency across repeated runs and made structured fields (garment type, style, occasion) more stable and filterable.
+
 ## Evaluation
 
 ### Dataset
