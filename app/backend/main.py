@@ -1,10 +1,13 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-import os
 
 from database import engine, Base
 from routers import images as images_router
+from routers import annotations as annotations_router
+from routers import filters as filters_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -19,6 +22,8 @@ app.add_middleware(
 )
 
 app.include_router(images_router.router)
+app.include_router(annotations_router.router)
+app.include_router(filters_router.router)
 
 UPLOAD_DIR = os.path.join(os.path.dirname(__file__), "uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
