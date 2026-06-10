@@ -145,3 +145,27 @@ Evaluated against 57 manually verified images. Matching uses semantic equivalenc
 1. Allow multi-label scoring for `style` and `occasion` since many garments legitimately fit more than one category.
 2. Expand the synonym table for style sub-categories (e.g. "festive ethnic" = "traditional festive").
 3. Add few-shot examples in the prompt for ambiguous occasion contexts (outdoor formal vs casual).
+
+## Known Limitations & What I Would Do Next
+
+### AI / Classification
+
+- **Color classification (in progress):** The model currently returns color names as free text (e.g. "neon yellow-green", "light mauve"), which makes exact matching harder and causes some filter misses. Next step: constrain the prompt to a fixed color vocabulary (e.g. red, pink, orange, yellow, green, blue, purple, brown, black, white, grey, beige, gold, silver) so colors are always filterable and comparable. Post-processing could then map free-text shades to the nearest canonical color.
+
+- **Style and occasion accuracy:** At 60–61%, these are the weakest attributes. Both are subjective and context-dependent. The fix is to include 2–3 few-shot image+label examples in the prompt for boundary cases (e.g. "festive ethnic" vs "traditional", "evening" vs "party"). Multi-label support — letting the model return a ranked list rather than a single value — would also reflect how these categories naturally overlap.
+
+- **Location inference:** The model infers country/continent from visual styling cues alone, which is unreliable for globally adopted styles (jeans, t-shirts). A practical improvement would be to make location fields optional and only populate them when the model's confidence is high (e.g. traditional or regional dress). Adding a `location_confidence` field to the schema would help the UI decide when to surface this data.
+
+### Backend
+
+- **No database indexes:** Filter queries on `garment_type`, `style`, `material`, `occasion`, and `season` run full table scans. Adding a composite index on the most-used filter columns in `GarmentAttribute` would keep response times fast as the image library grows.
+
+- **In-memory semantic search:** The current implementation loads all image embeddings from the database on every search request and scores them in Python. This works fine up to a few hundred images but degrades beyond that. The right next step is to store embeddings in a vector store (e.g. pgvector if migrating to Postgres, or a lightweight FAISS index for SQLite) so similarity search runs as a single indexed query.
+
+- **Classification status via polling:** The frontend polls individual images every 3 seconds to detect when classification completes. WebSocket push would reduce unnecessary requests and give instant feedback, especially when classifying multiple images at once.
+
+### Frontend & Testing
+
+- **E2E browser test selectors:** Three Playwright selectors need to be aligned with the actual rendered UI — specifically the `data-image-id` attribute on image cards (missing from `ImageCard.tsx`) and the annotation panel button/header text. These are quick fixes but the tests will fail until addressed.
+
+- **No authentication:** The app is intentionally single-user with no auth, which is fine for a local PoC. For a shared or hosted deployment the minimum addition would be a simple API key header or HTTP Basic Auth on the FastAPI routes to prevent unauthorized uploads and deletions.
