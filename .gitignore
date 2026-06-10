@@ -40,3 +40,15 @@ Thumbs.db
 # Claude Code
 .claude/
 CLAUDE.md
+
+# Eval generated artifacts (run eval/eval.py to regenerate)
+eval/predictions_cache.json
+eval/results.json
+
+# Ad-hoc scripts and screenshots (not part of the submission)
+ui_test.py
+ss_*.png
+/images/
+
+# Assignment brief (not source code)
+docs/

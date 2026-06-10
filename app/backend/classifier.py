@@ -23,21 +23,22 @@ def _get_client() -> OpenAI:
 _PROMPT = """\
 You are a fashion analyst. Analyze this garment image and return a single JSON object.
 
-Rules you must follow:
-1. Multiple people: focus exclusively on the most prominently visible or centrally placed person. Ignore others.
+Rules:
+1. Multiple people: focus exclusively on the most prominently visible or centrally placed person.
 2. Held objects: ignore anything the subject is holding (drinks, phones, bags, food). Classify only what is worn on the body.
-3. Garment type: when a top AND bottom are both clearly visible, name the more stylistically distinctive one, or combine them (e.g. "t-shirt and jeans", "blouse and trousers").
-4. Occasion: infer from the setting, styling, and context. Use specific terms — do NOT default to "casual" for celebratory or nightlife scenes.
+3. Garment type: return ONE primary garment (the most stylistically distinctive item). Do NOT describe the full outfit as a compound. Use a single term.
+4. Material: return the single primary fabric. Do NOT combine multiple materials.
+5. Occasion: infer from setting, styling, and context. Never default to "casual" for clearly celebratory or nightlife scenes.
 
 Return exactly these fields:
 - description: rich natural-language description of the garment(s) on the primary subject (2-4 sentences). Describe what they wear, not what they are doing.
-- garment_type: primary garment or outfit (e.g. "t-shirt", "dress", "blazer", "kurta", "t-shirt and jeans", "co-ord set")
-- style: aesthetic style (e.g. "minimalist", "streetwear", "bohemian", "formal", "traditional", "festive", "party glam")
-- material: primary fabric/material (e.g. "silk", "denim", "wool", "linen", "cotton", "polyester", "sequin")
+- garment_type: ONE primary garment type. Use a term from this list or the closest equivalent: dress, shirt, t-shirt, jeans, trousers, skirt, blazer, jacket, coat, hoodie, sweater, blouse, leggings, shorts, saree, kurta, lehenga, salwar kameez, suit, gown, sweatpants, cardigan, overalls, polo shirt
+- style: ONE value from: casual, sporty, formal, bohemian, streetwear, smart casual, traditional, minimalist, festive, party glam
+- material: ONE primary fabric. Examples: silk, denim, wool, cotton, linen, velvet, leather, polyester, spandex, knit, chiffon, satin, lace, synthetic
 - color_palette: JSON array of up to 5 dominant colors of the primary garments only — exclude background, skin, and hair
-- pattern: surface pattern (e.g. "solid", "stripes", "floral", "plaid", "sequined", "embroidered", "none")
-- season: most suitable season (e.g. "spring", "summer", "autumn", "winter", "all-season")
-- occasion: be specific and accurate — choose from or model after: "casual", "business", "party", "festive", "nightlife", "evening", "formal", "wedding", "athletic", "beach", "outdoor". Never default to casual for a clearly celebratory or nightlife setting.
+- pattern: surface pattern. Examples: solid, stripes, floral, plaid, sequined, embroidered, abstract print, cable knit
+- season: most suitable season: spring, summer, autumn, winter, or all-season
+- occasion: ONE value from: casual, sport, outdoor, business casual, formal, evening, party, festive, wedding
 - consumer_profile: target consumer description (e.g. "young professional woman 25-35")
 - trend_notes: brief trend or cultural context (1-2 sentences)
 - location_continent: continent this style is most associated with (or null)
@@ -58,7 +59,7 @@ def parse_classification(raw: str) -> dict[str, Any]:
 
 
 def classify_garment(image_path: str) -> dict[str, Any]:
-    """Call gpt-4o with image bytes and return structured garment attributes."""
+    """Call gpt-4.1 with image bytes and return structured garment attributes."""
     mime, _ = mimetypes.guess_type(image_path)
     if mime not in ("image/jpeg", "image/png", "image/webp", "image/gif"):
         mime = "image/jpeg"
